@@ -1,2 +1,0 @@
-# MEDTWT_DynamicChristmasJS
-.
