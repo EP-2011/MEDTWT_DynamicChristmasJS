@@ -1,0 +1,191 @@
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    background: #222;
+}
+
+#game {
+    position: relative;
+    width: 100vw;
+    max-width: 500px;
+    height: 100vh;
+    overflow: hidden;
+    z-index: 3;
+}
+
+#player {
+    position: absolute;
+    width: 15vh;
+    height: 15vh;
+    bottom: 2vh;
+    left: 50%;
+    transform: translateX(-50%);
+    background-image: url(Images/Wichtel_Standard.png);
+    background-size: 15vh;
+    background-repeat: no-repeat;
+    z-index: 3;
+}
+
+.item {
+    position: absolute;
+    height:8vh;
+    width:8vh;
+    background-image: url(Images/Presents/Violet.png);
+    background-size: 8vh;
+    z-index: 3;
+}
+
+.winter-scene{
+    position:absolute;
+    width:100%;
+    max-width: 500px;
+    height:100%;
+    overflow:hidden;
+    background:linear-gradient(
+        to bottom,
+        #0f2757 0%,
+        #2f5fa8 50%,
+        #7fb8ff 100%
+    );
+
+    z-index: 2;
+}
+
+.hill{
+    position:absolute;
+    border-radius:50%;
+    background:white;
+}
+
+.hill1{
+    width:52vh;
+    height:19vh;
+    bottom:-8vh;
+    left:-10vh;
+}
+
+.hill2{
+    width:45vh;
+    height:17vh;
+    bottom:-9vh;
+    right:-12vh;
+    background:#f7fbff;
+}
+
+.tree{
+    position:absolute;
+    bottom:17vh;
+    width:20vh;
+    height:34vh;
+}
+
+.tree-left{
+    left:25px;
+    transform:scale(0.9);
+}
+
+.tree-right{
+    right:30px;
+    transform:scale(1.05);
+}
+
+.layer{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.l1{
+    bottom:3vh;
+    width:0;
+    height:0;
+    border-left:3.5vh solid transparent;
+    border-right:3.5vh solid transparent;
+    border-bottom:5.5vh solid #4CAF50;
+}
+
+.l2{
+    bottom:-1vh;
+    width:0;
+    height:0;
+    border-left:4.5vh solid transparent;
+    border-right:4.5vh solid transparent;
+    border-bottom:7vh solid #43A047;
+}
+
+.l3{
+    bottom:-5.5vh;
+    width:0;
+    height:0;
+    border-left:5.5vh solid transparent;
+    border-right:5.5vh solid transparent;
+    border-bottom:8.5vh solid #2E7D32;
+}
+
+.trunk{
+    position:absolute;
+    width:1.8vh;
+    height:5vh;
+    background:#795548;
+    left:50%;
+    bottom:-9vh;
+    transform:translateX(-50%);
+    border-radius:4px;
+}
+
+.snow::before,
+.snow::after{
+    content:"";
+    position:absolute;
+    inset:-300px;
+
+    background-image:
+      radial-gradient(circle, white 2px, transparent 2px),
+      radial-gradient(circle, white 3px, transparent 3px);
+
+    background-size:
+      120px 120px,
+      220px 220px;
+
+    animation:snowFall linear infinite;
+}
+
+.snow::before{
+    animation-duration:12s;
+    opacity:0.9;
+}
+
+.snow::after{
+    animation-duration:18s;
+    opacity:0.5;
+}
+
+.snow{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.flake{
+    position:absolute;
+    border-radius:50%;
+    background:white;
+    opacity:0.9;
+    animation-name:snowFall;
+    animation-timing-function:linear;
+    animation-iteration-count:infinite;
+}
+
+@keyframes snowFall{
+    0%{
+        transform:translate(0,-20px);
+    }
+    50%{
+        transform:translate(15px,350px);
+    }
+    100%{
+        transform:translate(-15px,700px);
+    }
+}
